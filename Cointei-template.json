@@ -1,0 +1,69 @@
+{
+  "type": "CointeiTemplate-1",
+  "events": [
+    {
+      "title": "ワールドレイド集会",
+      "time": "21:00",
+      "day": 0,
+      "entry": "20:50",
+      "memo": "PT受付",
+      "person": "",
+      "theme": 0,
+      "paused": false,
+      "plain": false
+    },
+    {
+      "title": "メンターレイド",
+      "time": "21:10",
+      "day": 0,
+      "entry": "",
+      "memo": "スレッド受付",
+      "person": "",
+      "theme": 1,
+      "paused": false
+    },
+    {
+      "title": "レイドツアー",
+      "time": "21:25",
+      "day": 0,
+      "entry": "",
+      "memo": "スレッド受付",
+      "person": "",
+      "theme": 2,
+      "paused": false
+    },
+    {
+      "title": "ギルドダンス",
+      "time": "19:30",
+      "day": 4,
+      "entry": "",
+      "memo": "",
+      "person": "",
+      "theme": 3,
+      "paused": false
+    },
+    {
+      "title": "ギルドハント集会",
+      "time": "19:35",
+      "day": 4,
+      "entry": "19:30",
+      "memo": "",
+      "person": "",
+      "theme": 4,
+      "paused": false
+    }
+  ],
+  "layout": {
+    "foot": "都合により変更する場合があります。",
+    "poster": 1,
+    "staff": 1,
+    "bands": 0,
+    "limit": 7,
+    "wide": 100,
+    "font": 100,
+    "pic": 100,
+    "gap": 20,
+    "align": 0.5,
+    "manual": 0
+  }
+}
