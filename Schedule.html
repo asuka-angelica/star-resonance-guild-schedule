@@ -504,14 +504,15 @@ function poster(){
  ctx.save();ctx.shadowColor='#020822bf';ctx.shadowBlur=12;ctx.shadowOffsetY=10
  ornament(x-13,209,group,754,14);ctx.fillStyle='#0a1e49e6';ctx.fill();ctx.restore();rim()
  ornament(x-8,214,group-10,744,11);rim('#b0ebffa0',1)
- let tint=['#a253ff','#f86a5e','#59b8ff','#44e0b1','#ff9439','#5793ff','#ff547f'][e.day]
- let dw=Math.min(278,group*.68),a=mid-dw*.52
- disk(a,264,Math.min(34,group*.1),tint);disk(a+6,261,Math.min(29,group*.09),'#0d234d')
- star(a+3,262,Math.min(23,group*.085),'white')
- ink(days[e.day]+'曜日',mid+dw*.14,group>540?269:249,Math.min(group>540?71:48,group*.19),dw*.86,tint);if(group<=540)ink(date(e.day),mid+dw*.14,290,25,dw*.85,tint)
- if(group>540)ink(date(e.day),x+group-105,270,33,136,tint)
- for(let k of [-1,1]){let v=mid+k*(group/2-24);star(v,309,10,'white');shape(Math.min(mid,v),308,Math.abs(v-mid),2,0,'#bddffd')}
- star(mid,309,10,'white')
+ let label=days[e.day]+'曜日'
+ if(group>540){
+  ink(label,mid,266,64,group-320)
+  ink(date(e.day),x+group-105,270,33,136)
+ }else{
+  ink(label,mid,249,Math.min(48,group*.19),group-36)
+  ink(date(e.day),mid,290,25,group-36)
+ }
+ shape(x+12,308,group-50,2,0,'#bddffd')
  }
  }
  hit.push({x,w,e})
