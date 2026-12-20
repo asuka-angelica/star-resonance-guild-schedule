@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>コイン亭 ｜ 週間スケジュール</title>
+<title>週間スケジュール</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf2f8;color:#193451;font:14px/1.55 "Yu Gothic UI","Hiragino Sans",sans-serif}header,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{background:#102944;color:white;padding:14px 4%;border-bottom:3px solid #deb675}header b{font-size:21px;letter-spacing:2px}header i{border:2px solid #ffda85;color:#ffda85;width:34px;text-align:center;border-radius:50%;font:bold 24px/30px Georgia}header span{font-size:12px;letter-spacing:2px;color:#bdd6e9}.push{margin-left:auto}main{width:min(1500px,94%);margin:20px auto}.layout{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:20px;align-items:start}section,aside{min-width:0}aside,.panel{border:1px solid #dce4ee;background:white;padding:18px;border-radius:14px;box-shadow:0 4px 14px #14335006;margin-bottom:15px}aside{position:sticky;top:12px}button,input,select,textarea{background:white;border:1px solid #cad7e4;color:inherit;padding:8px 11px;border-radius:7px;font:inherit;min-width:0}button{font-weight:bold;cursor:pointer}button:hover{background:#e5f3ff;color:#164576}button:disabled{opacity:.45;cursor:default}.main{background:#1663a5;border-color:#1663a5;color:white}.save{background:#08796f;color:white;border-color:#08796f}.red{color:#a04039}canvas{display:block;width:100%;border-radius:12px;box-shadow:0 6px 20px #152d5626;margin:12px 0}h2{font-size:17px;margin:0}small,.sub{font-size:12px;color:#62788d}label{display:block;font-weight:600;font-size:13px;margin:11px 0 4px}aside input,aside select,textarea{width:100%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}#items{margin-top:9px}.event{border-top:1px solid #e6ecf2;padding:8px 0;display:flex;gap:7px;align-items:center}.event button{padding:5px 8px;font-size:12px}.event .pick{flex:1;text-align:left;background:none;border:none;font-size:14px;overflow-wrap:anywhere}.event.active{background:#eaf5ff}.event.paused .pick{text-decoration:line-through;color:#8091a5}.tag{font-size:12px;background:#fff0cb;color:#905a14;padding:4px 10px;border-radius:6px}#notice{color:#975413;margin:7px 0;white-space:pre-wrap}#pages{margin-bottom:16px}#pages button{padding:4px 10px}#pages .save{padding:9px 16px}#edit{margin-top:15px}.panel p{margin:6px 0 0}details{margin-top:12px}summary{cursor:pointer}hr{border:0;border-top:1px solid #dee6ee;margin:16px 0}.full{width:100%}#copyarea{height:150px}button:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid #3f9cc1} @media(max-width:930px){.layout{grid-template-columns:1fr}aside{position:static}header span{display:none}main{margin:12px auto}.event{flex-wrap:wrap}.event .pick{min-width:135px}}
 
@@ -33,7 +33,7 @@ summary{line-height:44px}.tools{padding:2px 14px}.tools[open]{padding-bottom:14p
 @media(max-width:560px){.push{margin-left:0}header{font-size:14px}#pages{display:grid;grid-template-columns:1fr auto 1fr}#pages #copy{grid-column:1/2}#pages #download{grid-column:2/4}.row{gap:8px}#range{width:100%}.event .pick{flex-basis:60%}.tools input[type=range]{height:36px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 #art.transparent{background:repeating-conic-gradient(#455367 0 25%,#596b80 0 50%) 0 0/24px 24px}#footBox{padding:10px 14px}#footBox label{display:block;margin-bottom:5px}</style>
-<header><i aria-hidden="true">C</i><b>コイン亭</b>　週間スケジュール<span class="push">日本時間（JST）</span></header>
+<header><b>週間スケジュール</b><label for="guild" style="margin:0">ギルド名</label><input id="guild" maxlength="40" placeholder="画像と本文に反映" style="width:min(260px,100%);font-size:16px"><small>全週共通</small><span class="push">日本時間（JST）</span></header>
 <main>
 <div class="row"><strong>対象週</strong><input type="date" id="week" aria-label="対象週の日付"><button id="thisWeek">今週</button><button id="nextWeek">来週</button><strong id="range"></strong><button class="push" id="demo">見本を開く</button><button id="use" class="push">見本を使って作成</button><button id="back">自分の予定に戻る</button></div>
 <div id="notice" role="status"></div>
@@ -54,7 +54,7 @@ summary{line-height:44px}.tools{padding:2px 14px}.tools[open]{padding-bottom:14p
 <p class="sub">最大7件 × 2段。長文の場合は読みやすい件数に分けます。配置設定はすべての週に共通です。</p></details>
 <div id="footBox" class="tools"><label for="foot">ポスターの注意書き（全週共通）</label><input id="foot" class="full" maxlength="40" placeholder="例　都合により時間変更・中止になる場合があります。"></div><details class="tools" id="shareTools"><summary>テンプレートを共有</summary>
 <p>表示中の週の開催イベントと配置を、別の人が編集できるファイルにします。選択した画像も含まれます。日付と他の週の予定は含みません。</p>
-<div class="row"><label><input type="checkbox" id="names"> 担当者名も含める</label><button class="main" id="send">テンプレートを保存</button><button id="receive">読み込む</button><input type="file" id="tpl" accept=".json" hidden></div></details>
+<div class="row"><label><input type="checkbox" id="includeGuild" style="width:20px;height:20px;vertical-align:middle"> ギルド名も含める</label><label><input type="checkbox" id="names"> 担当者名も含める</label><button class="main" id="send">テンプレートを保存</button><button id="receive">読み込む</button><input type="file" id="tpl" accept=".json" hidden></div></details>
 <div class="panel"><div class="row"><h2>イベント一覧</h2><small id="count"></small><button class="push" id="add">＋ 追加</button></div><div id="items"></div>
 <details><summary>Discord用の本文</summary><textarea aria-label="Discord用の本文" id="copyarea" readonly></textarea></details>
 </div>
@@ -86,6 +86,16 @@ const $=id=>document.getElementById(id),ctx=$('art').getContext('2d'),days='月�
 const colors=[['#163776','#67c5ee','#ffdf95'],['#064455','#45cfb6','#fff5b7'],['#20235e','#9576da','#ffdf9f'],['#702f73','#f68ca4','#fff0a2'],['#542d5a','#ff9865','#ffe491']]
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.toISOString().slice(0,10),shift=(d,n)=>iso(new Date(Date.parse(d)+86400000*n)),monday=d=>shift(d,-((new Date(d).getUTCDay()+6)%7)),today=iso(new Date(Date.now()+32400000)),short=d=>d.slice(5).replace('-','/'),date=i=>short(shift(week,i))
 let db={base:[],weeks:{}},week=monday(today),rows=[],chosen=0,demo=false,page=0,pages=[],error='',key='cointei.schedule.public.1'
+const initialGuild=''
+function guild(){return $('guild').value.trim()}
+function titleText(){return [guild(),'週間スケジュール'].filter(Boolean).join('  ')}
+function safeName(){return guild().replace(/[<>:"/\\|?*]/g,'_').replace(/[. ]+$/g,'')||'Guild'}
+function rememberGuild(value){
+ if(typeof value==='string')$('guild').value=value.slice(0,40)
+ try{localStorage.setItem(key+'.guild',guild())}catch{$('storage').textContent='ギルド名を保存できません。'}
+}
+$('guild').oninput=()=>{rememberGuild();refresh()}
+try{$('guild').value=localStorage.getItem(key+'.guild')??initialGuild}catch{$('guild').value=initialGuild}
 function sample(){return [['ワールドレイド集会','21:00','20:50','PT受付'],['メンターレイド','21:10','','スレッド受付'],['レイドツアー','21:25','','スレッド受付'],['ギルドダンス','19:30'],['ギルドハント集会','19:35','19:30']].map(([title,time,entry='',memo=''],i)=>({title,time,day:i<3?0:4,entry,memo,person:'',theme:i,paused:false}))}
 function addOptions(id,labels){labels.forEach((s,i)=>$(id).add(new Option(s,i)))}
 addOptions('day',[...days].map(s=>s+'曜日'));addOptions('theme',themes)
@@ -230,9 +240,9 @@ function paintRow(){
  ctx.lineWidth=2;ctx.strokeStyle='#dfc38299';ctx.strokeRect(24,24,1872,1032)
  for(let a of [24,1896])for(let b of [24,1056])star(a,b,16,gold)
  disk(118,112,52,gold);disk(118,112,46,navy);disk(118,112,40,gold);disk(118,112,37,navy)
- text('C',118,116,55,gold,700,'center',100,'Georgia');star(149,84,12,'#fffbd2')
- text('コイン亭',203,91,50,gold,800,'left')
- text('C O I N T E I',206,143,24,'#ccdeec',600,'left')
+ text(Array.from(guild())[0]||'G',118,116,55,gold,700,'center',100,'Georgia');star(149,84,12,'#fffbd2')
+ text(guild()||'GUILD',203,91,50,gold,800,'left',224)
+ text('W E E K L Y',206,143,24,'#ccdeec',600,'left')
  shape(448,64,2,94,0,'#f2d89f88')
  text('週間スケジュール',499,111,73,'white',800,'left',720)
  let end=shift(week,6),range=week.replaceAll('-','/')+'  –  '+(end.slice(0,4)===week.slice(0,4)?short(end):end.replaceAll('-','/'))
@@ -279,6 +289,7 @@ function load(d,asDemo=false){
  select(0)
 }
 function refresh(follow=false){
+ document.title=titleText()
  posterControls()
  let cur=rows[chosen]
  if(cur){
@@ -314,7 +325,7 @@ function refresh(follow=false){
  $('notice').textContent=[demo?'見本を編集中です。「見本を使って作成」でこの週に取り込めます。':'',error,pages.length>1?'全'+pages.length+'ページです。「次」で切り替えて各ページを保存してください。':''].filter(Boolean).join(' ')
  $('send').disabled=$('download').disabled=$('copy').disabled=!!error
  $('download').textContent=pages.length>1?'↓ '+(page+1)+'枚目のPNGを保存':'↓ PNGを保存'
- $('copyarea').value=['【コイン亭】週間スケジュール　'+week+' 〜 '+shift(week,6)+'（JST）',...active.map((e,i)=>(!i||active[i-1].day!==e.day?'\n■ '+date(e.day)+'（'+days[e.day]+'）\n':'')+e.time+'　'+e.title+'　担当：'+(e.person.trim()||'未定')+(e.entry?'　受付 '+e.entry:'')+(e.memo?'　'+e.memo:''))].join('\n')
+ $('copyarea').value=[(guild()?'【'+guild()+'】':'')+'週間スケジュール　'+week+' 〜 '+shift(week,6)+'（JST）',...active.map((e,i)=>(!i||active[i-1].day!==e.day?'\n■ '+date(e.day)+'（'+days[e.day]+'）\n':'')+e.time+'　'+e.title+'　担当：'+(e.person.trim()||'未定')+(e.entry?'　受付 '+e.entry:'')+(e.memo?'　'+e.memo:''))].join('\n')
  $('art').setAttribute('aria-label',$('copyarea').value);paint()
 }
 for(let f of fields)$(f).oninput=()=>{
@@ -346,14 +357,14 @@ function download(blob,name){
  let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 $('download').onclick=()=>{
- if(layout.poster===1&&pages[page]?.some(e=>!e.plain&&e.photo&&!getPhoto(e.photo)))return alert('画像の読み込みを確認してください。');let filename='Cointei-'+week+'-'+pad(page+1)+(layout.poster===2?'-text':'')+'.png'
+ if(layout.poster===1&&pages[page]?.some(e=>!e.plain&&e.photo&&!getPhoto(e.photo)))return alert('画像の読み込みを確認してください。');let filename=safeName()+'-'+week+'-'+pad(page+1)+(layout.poster===2?'-text':'')+'.png'
  $('art').toBlob(b=>b?download(b,filename):alert('画像を作成できません。本文をコピーしてください。'),'image/png')
 }
 $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('copyarea').value);$('copy').textContent='コピーしました';setTimeout(()=>$('copy').textContent='本文をコピー',1800)}
  catch{$('copyarea').parentElement.open=true;$('copyarea').select()}
 }
-$('export').onclick=()=>download(new Blob([JSON.stringify(db)],{type:'application/json'}),'Cointei-weeks-'+today+'.json')
+$('export').onclick=()=>download(new Blob([JSON.stringify({...db,guild:guild()})],{type:'application/json'}),safeName()+'-weeks-'+today+'.json')
 $('import').onclick=()=>$('json').click()
 function validate(data){
  let validTime=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s)
@@ -373,9 +384,9 @@ function validate(data){
 $('json').onchange=async()=>{
  let f=$('json').files[0];if(!f)return
  try{
- let restored=validate(JSON.parse(await f.text()))
+ let fileData=JSON.parse(await f.text()),restored=validate(fileData)
  if(confirm('現在の定例と各週の予定をバックアップで置き換えますか？')){
- db=restored;load(week);try{localStorage.setItem(key,JSON.stringify(db));$('storage').textContent='読み込みました。'}catch{$('storage').textContent='このブラウザーには保存できません。'}
+ if(typeof fileData.guild==='string')rememberGuild(fileData.guild);db=restored;load(week);try{localStorage.setItem(key,JSON.stringify(db));$('storage').textContent='読み込みました。'}catch{$('storage').textContent='このブラウザーには保存できません。'}
  }
  }catch{alert('バックアップの形式を確認してください。')}finally{$('json').value=''}
 }
@@ -393,25 +404,26 @@ $('art').onclick=ev=>{
  let target=hit.find(t=>x>=t.x&&x<t.x+t.w&&y>t.top&&y<t.top+1000);if(target)y-=target.top
  if(target&&y>(layout.poster?326:300)&&y<(layout.poster?950:999)){select(rows.indexOf(target.e));if(innerWidth<930)$('heading').scrollIntoView();$('title').focus({preventScroll:true})}
 }
-function applyTemplate(events,settings){
+function applyTemplate(events,settings,incoming){
  if((db.weeks[week]??db.base).length&&!confirm('対象週の予定を置き換えますか？ 配置は全週共通です。'))return
+ if(typeof incoming==='string'&&incoming.trim()&&incoming!==guild()&&(!guild()||confirm('ギルド名も「'+incoming.slice(0,40)+'」に変更しますか？ キャンセルで現在の名前を使います。')))rememberGuild(incoming)
  rows=clone(events);layout={...settings};demo=false;sync();save();select(0)
 }
 $('use').onclick=()=>applyTemplate(rows,layout)
 $('send').onclick=()=>{
  let events=sorted().filter(e=>!e.paused).map(e=>({...e,person:$('names').checked?e.person:''}))
- download(new Blob([JSON.stringify({type:'CointeiTemplate-1',events,layout},null,2)],{type:'application/json'}),'Cointei-template.json')
- $('names').checked=false
+ download(new Blob([JSON.stringify({type:'GuildSchedule-1',events,layout,guild:$('includeGuild').checked?guild():undefined},null,2)],{type:'application/json'}),'GuildSchedule-template.json')
+ $('includeGuild').checked=false;$('names').checked=false
 }
 $('receive').onclick=()=>$('tpl').click()
 $('tpl').onchange=async()=>{
  let f=$('tpl').files[0];if(!f)return
  try{
   let data=JSON.parse(await f.text())
-  if(data.type!=='CointeiTemplate-1')throw Error()
+  if(!['CointeiTemplate-1','GuildSchedule-1'].includes(data.type))throw Error()
   let a=validate({base:data.events,weeks:{},layout:data.layout})
   if(!a.base.length)throw Error()
-  applyTemplate(a.base,a.layout)
+  applyTemplate(a.base,a.layout,data.guild)
  }catch{alert('テンプレートの形式を確認してください。')}finally{$('tpl').value=''}
 }
 const photos=new Map()
@@ -456,7 +468,7 @@ function posterBase(){
   shape(601,112,297,2,1,'#ffdda6');star(596,113,12,'#ffe8b9');star(902,113,20,'#ffe8b9')
   ctx.restore()
  }
- text('C O I N T E I    /    W E E K L Y    S C H E D U L E',960,167,24,'#ffdc99')
+ text('W E E K L Y    S C H E D U L E',960,167,24,'#ffdc99')
  let rng=rand(12)
  for(let i=0;i<65;i++){
  let x=rng()*1920,y=204+rng()*820
@@ -464,7 +476,7 @@ function posterBase(){
  }
  shape(0,910,1920,170,0,grad(910,170,'#05183000','#04142de6'))
  for(let i=0;i<195;i++)star(rng()*1920,208+rng()*863,1+rng()*4,'#ffffffa8')
- ink('コイン亭  週間スケジュール',960,91,87,1140)
+ ink(titleText(),960,91,87,1140)
  for(let x of [32,1888]){star(x,1046,18,'white');shape(x-1,980,2,52,0,'#d8fbff')}
  const end=shift(week,6)
  let foot=layout.foot||'';if(foot)ink(foot,540,1026,28,948)
@@ -482,7 +494,7 @@ function poster(){
  const clear=layout.poster===2
  ctx.clearRect(0,0,1920,1080)
  if(clear){
- ink('コイン亭  週間スケジュール',960,97,98,1750)
+ ink(titleText(),960,97,98,1750)
  ink(week.replaceAll('-','/')+'  –  '+shift(week,6).replaceAll('-','/')+'    JST',960,182,35,1600)
  if(layout.foot)ink(layout.foot,960,1022,31,1660)
  if(pages.length>1)ink((page+1)+' / '+pages.length,1800,1022,31,165)
@@ -625,7 +637,7 @@ $('plain').onchange=()=>{if(!rows[chosen])return;rows[chosen].plain=$('plain').c
  part.width=Math.floor(b.w);part.height=624
  part.getContext('2d').drawImage($('art'),Math.round(b.x),326+b.top,part.width,624,0,0,part.width,624)
  layout.poster=old;page=previous;paint()
- part.toBlob(blob=>download(blob,'Cointei-'+week+'-card-'+(chosen+1)+'.png'))
+ part.toBlob(blob=>download(blob,safeName()+'-'+week+'-card-'+(chosen+1)+'.png'))
  }
 
 
